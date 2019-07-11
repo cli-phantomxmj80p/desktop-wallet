@@ -14,7 +14,7 @@
                 <div class="steps"  v-if="stepIndex != 4">
                     <span :class="['stepItem',stepIndex == 0?'active':'']">输入密码</span>
                     <span :class="['stepItem',stepIndex == 1?'active':'']">备份提示</span>
-                    <span :class="['stepItem',stepIndex == 2?'active':'']">备份私钥</span>
+                    <span :class="['stepItem',stepIndex == 2||stepIndex == 3?'active':'']">备份私钥</span>
                 </div>
                 <div class="stepItem1" v-if="stepIndex == 0">
                     <Form :model="wallet">
@@ -32,7 +32,7 @@
                             <Col span="9">
                                 <div class="imgDiv">
                                     <div class="step2Img">
-                                        <img :src="Step2Img">
+                                        <img src="@/assets/images/wallet-management/step2Img.png">
                                     </div>
                                 </div>
                             </Col>
@@ -59,13 +59,25 @@
                     <p class="tit">密码管理工具保存</p>
                     <p class="txt">建议使用密码管理工具管理</p>
                     <div class="privateKeyCode">79375884ce4e01f82e3128f4a9aadbdeab6e1 c4ef7718fca93aa1fOec38ab4b2</div>
-                    <Button type="success" @click="exportPrivatekey">下一步 <Icon type="ios-arrow-round-forward" /></Button>
+                    <Button type="success" @click="exportPrivatekey">显示私钥 二维码</Button>
                 </div>
                 <div class="stepItem4" v-if="stepIndex == 3">
-                    <p class="tit">请按顺序点击助记词，以确认您正确备份</p>
-                    <div class="surePrivatekeyWords"></div>
-                    <p class="mnemonicWords">level   hello   omit   donor   device   vivid   maximum   rail   merit   zone   alter   oven</p>
-                    <Button type="success" @click="exportPrivatekey">下一步 <Icon type="ios-arrow-round-forward" /></Button>
+                    <div class="QRCodeImg">
+                        <img :src="QRCode">
+                        <div class="imgBorder"></div>
+                    </div>
+                    <div class="btns">
+                        <Row :gutter="80">
+                            <Col span="7">&nbsp;</Col>
+                            <Col span="5">
+                                <Button type="success" @click="toPrevPage">显示私钥</Button>
+                            </Col>
+                            <Col span="5">
+                                <Button type="success" @click="saveQRCode">复制二维码</Button>
+                            </Col>
+                            <Col span="7">&nbsp;</Col>
+                        </Row>
+                    </div>
                 </div>
             </div>
         </Modal>
@@ -74,15 +86,15 @@
 
 <script lang="ts">
     import {Component, Vue, Prop, Watch} from 'vue-property-decorator';
-    import Step2Img from '@/assets/images/wallet-management/Step2Img.png'
+    import {createQRCode} from '@/utils/tools'
     import './privatekeyDialog.less';
     @Component({
         components: {},
     })
     export default class privatekeyDialog extends Vue{
         stepIndex = 0
-        Step2Img = Step2Img
         show = false
+        QRCode = ''
         wallet = {
             password:'',
             privatekey:''
@@ -108,14 +120,22 @@
                 case 2 :
                     this.stepIndex = 3
                     break;
-                case 3 :
-                    this.stepIndex = 4
-                    break;
             }
+        }
+        toPrevPage () {
+            this.stepIndex = 2
+        }
+        saveQRCode () {
+
         }
         @Watch('showPrivatekeyDialog')
         onShowPrivatekeyDialogChange(){
             this.show = this.showPrivatekeyDialog
+        }
+        created () {
+            createQRCode('TCTEXC-5TGXD7-OQCHBB-MNU3LS-2GFCB4-2KD75D-5VCN').then((data)=>{
+                this.QRCode = data.url
+            })
         }
     }
 </script>
