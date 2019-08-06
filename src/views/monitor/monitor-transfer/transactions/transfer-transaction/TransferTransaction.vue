@@ -1,8 +1,5 @@
 <template>
   <div class="transfer" @click="isShowSubAlias=false">
-    <Alert v-if="showAlert" type="success" show-icon closable>
-      success
-    </Alert>
 
     <div class="address flex_center">
       <span class="title">{{$t('transfer_target')}}</span>
@@ -87,7 +84,7 @@
     })
     export default class TransferTransactionCompoent extends Vue {
         showCheckPWDialog = false
-        showAlert = false
+
 
         accountPublicKey = ''
         accountAddress = ''
@@ -104,7 +101,7 @@
         isShowSubAlias = false
         mosaicList = []
 
-        get getWallet () {
+        get getWallet() {
             return this.$store.state.account.wallet
         }
 
@@ -125,11 +122,11 @@
 
         sendTransaction(key) {
             const that = this
-            let { accountPublicKey, accountAddress, node, address, mosaic, amount, remark, fee, generationHash} = this
+            let {accountPublicKey, accountAddress, node, address, mosaic, amount, remark, fee, generationHash} = this
             const account = Account.createFromPrivateKey(key, this.getWallet.networkType)
 
             transactionInterface.transferTransaction({
-                network:  this.getWallet.networkType,
+                network: this.getWallet.networkType,
                 MaxFee: fee,
                 receive: address,
                 MessageType: 0,
@@ -146,8 +143,9 @@
                     // get announce status
                     announceResult.result.announceStatus.subscribe((announceInfo: any) => {
                         console.log(signature)
-                        that.$Message.success(Message.SUCCESS)
-                        that.manageAlert(Message.SUCCESS)
+                        that.$Notice.success({
+                            title: this.$t(Message.SUCCESS) + ''
+                        })
                         that.initForm()
                     })
                 })
@@ -158,23 +156,29 @@
         checkForm() {
             const {address, mosaic, amount, remark, fee} = this
             if (address.length < 40) {
-                this.showErrorMessage(Message.ADDRESS_FORMAT_ERROR)
+                this.showErrorMessage(this.$t(Message.ADDRESS_FORMAT_ERROR))
                 return false
             }
-            if (amount < 0) {
-                this.showErrorMessage(Message.AMOUNT_LESS_THAN_0_ERROR)
+            if (mosaic == '' || mosaic.trim() == '') {
+                this.showErrorMessage(this.$t(Message.INPUT_EMPTY_ERROR))
+                return false
+            }
+            if (!Number(amount) || Number(amount) < 0) {
+                this.showErrorMessage(this.$t(Message.AMOUNT_LESS_THAN_0_ERROR))
                 return false
             }
             if (fee < 0) {
-                this.showErrorMessage(Message.FEE_LESS_THAN_0_ERROR)
+                this.showErrorMessage(this.$t(Message.FEE_LESS_THAN_0_ERROR))
                 return false
             }
             return true
         }
 
         showErrorMessage(message) {
-            this.$Message.destroy()
-            this.$Message.error(message)
+            this.$Notice.destroy()
+            this.$Notice.error({
+                title: message
+            })
         }
 
         async getMosaicList() {
@@ -194,7 +198,7 @@
                         item.value = item.toHex()
                         if (item.value == currentXEM1 || item.value == currentXEM2) {
                             item.label = 'nem.xem'
-                        }else {
+                        } else {
                             item.label = item.toHex()
                         }
 
@@ -209,7 +213,7 @@
                     if (isCrrentXEMExists) {
                         mosaicList.unshift({
                             value: currentXEM1,
-                            label:'nem.xem'
+                            label: 'nem.xem'
                         })
                     }
                     that.mosaicList = mosaicList
@@ -268,11 +272,11 @@
                     // })
 
 
-                },()=>{
+                }, () => {
                     let mosaicList = []
                     mosaicList.unshift({
                         value: currentXEM1,
-                        label:'nem.xem'
+                        label: 'nem.xem'
                     })
                     that.mosaicList = mosaicList
                     // this.getNamespace (currentXem, mosaicIdList , currentXEM1, currentXEM2, mosaicList)
@@ -280,7 +284,7 @@
             })
         }
 
-        getNamespace (currentXem, mosaicIdList , currentXEM1, currentXEM2, mosaicList) {
+        getNamespace(currentXem, mosaicIdList, currentXEM1, currentXEM2, mosaicList) {
             let currentXEMHex = ''
             const that = this
             mosaicInterface.getMosaicByNamespace({
@@ -306,6 +310,7 @@
                 that.mosaic = currentXEMHex
             })
         }
+
         initData() {
             this.accountPublicKey = this.getWallet.publicKey
             this.accountAddress = this.getWallet.address
@@ -322,17 +327,12 @@
             if (key) {
                 this.sendTransaction(key)
             } else {
-                this.$Message.error(Message.WRONG_PASSWORD_ERROR)
+                this.$Notice.error({
+                    title: this.$t(Message.WRONG_PASSWORD_ERROR) + ''
+                })
             }
         }
 
-        manageAlert(status) {
-            this.showAlert = true
-            const that = this
-            setInterval(() => {
-                that.showAlert = false
-            }, 3000)
-        }
 
         @Watch('getWallet')
         onGetWalletChange() {
