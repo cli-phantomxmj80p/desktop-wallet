@@ -13,7 +13,7 @@ import {
     sortByMosaicSupply, sortByMosaicSupplyMutable,
     sortByMosaicTransferable
 } from "@/core/services"
-import Alias from '@/views/forms/alias/Alias.vue'
+import Alias from '@/components/forms/alias/Alias.vue'
 
 @Component({
     components: {
@@ -69,7 +69,7 @@ export class MosaicListTs extends Vue {
         this.activeAccount.namespaces.forEach((item) => {
                 switch (item.alias.type) {
                 case (AliasType.Address):
-                    
+
                     namespaceMap[item.alias.address.plain()] = item
                     break
                 case (AliasType.Mosaic):

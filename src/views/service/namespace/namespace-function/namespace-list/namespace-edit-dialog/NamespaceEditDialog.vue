@@ -56,7 +56,7 @@
 
 <script lang="ts">
     // @ts-ignore
-    import {NamespaceEditDialogTs} from '@/views/service/namespace/namespace-function/namespace-list/namespace-edit-dialog/NamespaceEditDialogTs.ts'
+    import {NamespaceEditDialogTs} from '@/views/namespace/namespace-function/namespace-list/namespace-edit-dialog/NamespaceEditDialogTs.ts'
 
     export default class NamespaceEditDialog extends NamespaceEditDialogTs {
 

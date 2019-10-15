@@ -95,7 +95,7 @@
 
 <script lang="ts">
     // @ts-ignore
-    import {RootNamespaceTs} from '@/views/service/namespace/namespace-function/root-namespace/RootNamespaceTs.ts'
+    import {RootNamespaceTs} from '@/views/namespace/namespace-function/root-namespace/RootNamespaceTs.ts'
 
     export default class RootNamespace extends RootNamespaceTs {
 

@@ -91,7 +91,7 @@
 
 <script lang="ts">
     // @ts-ignore
-    import {SubNamespaceTs} from '@/views/service/namespace/namespace-function/sub-namespace/SubNamespaceTs.ts'
+    import {SubNamespaceTs} from '@/views/namespace/namespace-function/sub-namespace/SubNamespaceTs.ts'
 
     export default class SubNamespace extends SubNamespaceTs {
 

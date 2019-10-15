@@ -6,7 +6,7 @@ import NamespaceEditDialog from './namespace-edit-dialog/NamespaceEditDialog.vue
 import {networkConfig} from '@/config'
 import {sortNamespaceList, namespaceSortTypes} from '@/core/services'
 import {StoreAccount, AppInfo, MosaicNamespaceStatusType, AppNamespace} from "@/core/model"
-import Alias from '@/views/forms/alias/Alias.vue'
+import Alias from '@/components/forms/alias/Alias.vue'
 
 @Component({
     components: {

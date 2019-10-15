@@ -17,7 +17,7 @@ import {
 import {
     formatSeconds, formatAddress, getAbsoluteMosaicAmount,
 } from '@/core/utils'
-import CheckPWDialog from '@/common/vue/check-password-dialog/CheckPasswordDialog.vue'
+import CheckPWDialog from '@/components/check-password-dialog/CheckPasswordDialog.vue'
 import {formDataConfig, Message, DEFAULT_FEES, FEE_GROUPS} from '@/config'
 import {StoreAccount, AppWallet, DefaultFee} from "@/core/model"
 import {NETWORK_PARAMS} from '@/core/validation'
@@ -201,7 +201,7 @@ export class MosaicTransactionTs extends Vue {
             })
         }
     }
- 
+
     get publicKey(): string {
         const {activeMultisigAccount, accountPublicKey} = this
         return activeMultisigAccount ? activeMultisigAccount : accountPublicKey
@@ -242,7 +242,7 @@ export class MosaicTransactionTs extends Vue {
         const {accountPublicKey, networkType, mosaicDefinitionAndSupplyChange} = this
         const publicAccount = PublicAccount.createFromPublicKey(accountPublicKey, networkType)
         const fee = this.feeAmount / this.feeDivider
-        
+
         const transactions = mosaicDefinitionAndSupplyChange()
         const [mosaicDefinitionTx] = transactions
         const [, mosaicSupplyChangeTx] = transactions
