@@ -207,4 +207,17 @@ describe('RootNamespace', () => {
         wrapper.vm.submit()
         expect(wrapper.vm.transactionList[0]).toBeUndefined()
     })
+
+    it('should not create a normal namespace create transaction while namespace name is invalid', () => {
+        wrapper.setData({
+            formItems: {
+                duration: 1000,
+                rootNamespaceName: 'Abc',
+                multisigPublicKey: '',
+                feeSpeed: FEE_SPEEDS.NORMAL,
+            }
+        })
+        wrapper.vm.submit()
+        expect(wrapper.vm.transactionList[0]).toBeUndefined()
+    })
 })
