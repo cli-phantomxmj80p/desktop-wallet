@@ -13,21 +13,47 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import {Store} from 'vuex'
 import {Password} from 'nem2-sdk'
 
 // internal dependencies
-import {IService} from './IService'
+import {AbstractService} from './AbstractService'
 import {DatabaseModel} from '@/core/database/DatabaseModel'
+import {DatabaseTable} from '@/core/database/DatabaseTable'
 import {SimpleStorageAdapter} from '@/core/database/SimpleStorageAdapter'
 import {LocalStorageBackend} from '@/core/database/backends/LocalStorageBackend'
 import {JSONFormatter} from '@/core/database/formatters/JSONFormatter'
+import {IRepository} from '@/repositories/IRepository'
+import {AccountsRepository} from '@/repositories/AccountsRepository'
+import {WalletsRepository} from '@/repositories/WalletsRepository'
+import {PeersRepository} from '@/repositories/PeersRepository'
 
-export class DatabaseService implements IService {
+/// region specialized repository implementations
+export type RepositoryImpl = AccountsRepository 
+                           | WalletsRepository
+                           | PeersRepository
+/// end-region specialized repository implementations
+
+export class DatabaseService extends AbstractService {
   /**
    * Service name
    * @var {string}
    */
   public name: string = 'database'
+
+  /**
+   * Vuex Store 
+   * @var {Vuex.Store}
+   */
+  public $store: Store<any>
+
+  /**
+   * Construct a service instance around \a store
+   * @param store
+   */
+  constructor(store: Store<any>) {
+    super(store)
+  }
 
   /**
    * Get the database adapter
@@ -38,5 +64,27 @@ export class DatabaseService implements IService {
       new LocalStorageBackend(),
       new JSONFormatter<ModelImpl>(),
     )
+  }
+
+  /// region specialized signatures
+  public getRepository(name: 'accounts'): AccountsRepository
+  public getRepository(name: 'wallets'): WalletsRepository
+  public getRepository(name: 'peers'): PeersRepository
+  /// end-region specialized signatures
+
+  /**
+   * Get a repository instance
+   * @param repositoryOpts 
+   * @return {IRepository<ModelImpl>}
+   */
+  public getRepository(repositoryOpts): RepositoryImpl {
+    // try to instantiate repository by name
+    switch (repositoryOpts.name) {
+    case 'accounts': return new AccountsRepository()
+    case 'wallets': return new WalletsRepository()
+    case 'peers': return new PeersRepository()
+
+    default: throw new Error('Could not find a repository by name \'' + repositoryOpts.name + ' \'')
+    }
   }
 }
