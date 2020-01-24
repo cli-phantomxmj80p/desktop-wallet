@@ -48,7 +48,7 @@ export class MarketsRepository
   /**
    * Create a model instance
    * @param {Map<string, any>} values
-   * @return {ModelImpl}
+   * @return {ExchangeRatesModel}
    */
   public createModel(values: Map<string, any>): ExchangeRatesModel {
     return new ExchangeRatesModel(values)
@@ -67,10 +67,10 @@ export class MarketsRepository
 
   /**
    * Getter for the collection of items
-   * @return {Map<string, ExchangeRatesModel>}
+   * @return {ExchangeRatesModel[]}
    */
-  public collect(): Iterator<ExchangeRatesModel> {
-    return this._collection.values()
+  public collect(): ExchangeRatesModel[] {
+    return Array.from(this._collection.values())
   }
 
   /**
@@ -78,7 +78,7 @@ export class MarketsRepository
    * mapped by identifier
    * @return {Map<string, ExchangeRatesModel>}
    */
-  public map(): Map<string, ExchangeRatesModel> {
+  public entries(): Map<string, ExchangeRatesModel> {
     return this._collection
   }
 
