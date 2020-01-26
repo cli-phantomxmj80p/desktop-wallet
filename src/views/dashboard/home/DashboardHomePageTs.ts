@@ -14,6 +14,10 @@
  * limitations under the License.
  */
 import {Component, Vue} from 'vue-property-decorator'
+import {mapGetters} from 'vuex'
+
+// internal dependencies
+import {WalletsModel} from '@/core/database/models/AppWallet'
 
 // child components
 // @ts-ignore
@@ -23,5 +27,15 @@ import TransactionList from '@/components/transaction-list/TransactionList.vue'
   components: {
     TransactionList,
   },
+  computed: {...mapGetters({
+    currentWallet: 'wallet/currentWallet'
+  })}
 })
-export class DashboardHomePageTs extends Vue {}
+export class DashboardHomePageTs extends Vue {
+  /**
+   * Currently active wallet
+   * @see {Store.Wallet}
+   * @var {WalletsModel}
+   */
+  public currentWallet: WalletsModel
+}
