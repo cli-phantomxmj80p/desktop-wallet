@@ -22,6 +22,10 @@ export default class AmountDisplayTs extends Vue {
     default: 0
   }) amount: number
 
+  @Prop({
+    default: 0
+  }) decimals: number
+
 /// region computed properties getter/setter
   get parts() {
     const p1 = Math.floor(this.amount)
