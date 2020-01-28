@@ -27,7 +27,7 @@ import AmountDisplay from '@/components/AmountDisplay/AmountDisplay.vue'
     mosaicsInfo: 'mosaic/mosaicsInfoList',
   })}
 })
-export default class MosaicAmountDisplayTs extends Vue {
+export class MosaicAmountDisplayTs extends Vue {
 
   @Prop({
     default: null
