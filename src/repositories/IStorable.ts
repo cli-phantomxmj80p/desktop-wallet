@@ -18,8 +18,7 @@ import {DatabaseModel} from '@/core/database/DatabaseModel'
 import {BaseStorageAdapter} from '@/core/database/BaseStorageAdapter'
 
 export interface IStorable<
-  ModelImpl extends DatabaseModel,
-  StorageAdapterImpl extends BaseStorageAdapter<ModelImpl>
+  StorageAdapterImpl extends BaseStorageAdapter
 > {
   /**
    * Getter for the storage adapter
@@ -32,5 +31,5 @@ export interface IStorable<
    * @param {StorageAdapterImpl} adapter
    * @return {IStorable<ModelImpl, StorageAdapterImpl>}
    */
-  setAdapter(adapter: StorageAdapterImpl): IStorable<ModelImpl, StorageAdapterImpl>
+  setAdapter(adapter: StorageAdapterImpl): IStorable<StorageAdapterImpl>
 }
