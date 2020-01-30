@@ -18,7 +18,6 @@ import {mapGetters} from 'vuex'
 
 // internal dependencies
 import {AccountsModel} from '@/core/database/entities/AccountsModel'
-import {routes} from '@/router/routes'
 
 @Component({
   computed: {
@@ -34,15 +33,6 @@ export class PageNavigatorTs extends Vue {
    * @var {string}
    */
   public currentAccount: AccountsModel
-
-/// region computed properties getter/setter
-  get routes() {
-    console.log("router ROUTES: ", routes)
-    return routes.shift().children
-      .filter(({meta}) => meta.clickable)
-      .map(({path, meta}) => ({path, meta}))
-  }
-/// end-region computed properties getter/setter
 
   /**
    * Executes action of logout

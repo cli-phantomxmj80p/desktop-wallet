@@ -13,19 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// external dependencies
 import {Component, Vue, Prop} from 'vue-property-decorator'
 
-/// region custom types
-type TabEntryType = { title: string, route: string, active: boolean }
-/// end-region custom types
+// internal dependencies
+import {TabEntry} from '@/router/TabEntry'
 
 @Component
 export class RouterTabListTs extends Vue {
   /**
    * Property for adding links
-   * @var {TabEntryType[]}
+   * @var {TabEntry[]}
    */
   @Prop({
     default: []
-  }) links: TabEntryType[]
+  }) tabEntries: TabEntry[]
 }
