@@ -17,14 +17,18 @@ import {MosaicId, MosaicInfo, Mosaic} from 'nem2-sdk'
 import {Component, Vue, Prop} from 'vue-property-decorator'
 import {mapGetters} from 'vuex'
 
-// internal dependencies
-import {MosaicService} from '@/services/MosaicService'
-
 // child components
 // @ts-ignore
 import ErrorTooltip from '@/components/ErrorTooltip/ErrorTooltip.vue'
 // @ts-ignore
 import MosaicAmountDisplay from '@/components/MosaicAmountDisplay/MosaicAmountDisplay.vue'
+
+type MosaicAttachmentType = {
+  id: MosaicId,
+  mosaicHex: string,
+  name: string,
+  amount: number,
+}
 
 @Component({
   components: {
@@ -34,13 +38,21 @@ import MosaicAmountDisplay from '@/components/MosaicAmountDisplay/MosaicAmountDi
   computed: {...mapGetters({
     networkMosaic: 'mosaic/networkMosaic',
     mosaicsInfo: 'mosaic/mosaicsInfoList',
+    mosaicsNames: 'mosaic/mosaicsNames',
   })}
 })
 export class MosaicAttachmentDisplayTs extends Vue {
 
   @Prop({
     default: []
-  }) mosaics: Mosaic[]
+  }) mosaics: MosaicAttachmentType[]
+
+  /**
+   * Whether to show absolute amounts or not
+   */
+  @Prop({
+    default: false
+  }) absolute: boolean
 
   /**
    * Networks currency mosaic
@@ -55,19 +67,12 @@ export class MosaicAttachmentDisplayTs extends Vue {
   public mosaicsInfo: MosaicInfo[]
 
   /**
-   * Mosaic service
-   * @var {MosaicService}
+   * List of known mosaics names
+   * @var {any}
    */
-  public mosaicService: MosaicService
+  public mosaicsNames: any
 
 /// region computed properties getter/setter
-/// end-region computed properties getter/setter
 
-  /**
-   * Hook called when the component is mounted
-   * @return {void}
-   */
-  public mounted() {
-    this.mosaicService = new MosaicService(this.$store)
-  }
+/// end-region computed properties getter/setter
 }
