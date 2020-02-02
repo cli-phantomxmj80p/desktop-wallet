@@ -25,12 +25,12 @@ export interface IStorageBackend {
    * @param {string} key 
    * @return {string|null}
    */
-  getItem(key: string): string
+  getItem(key: string): any
 
   /**
    * Setter for \a key with \a value
    * @param {string} key
-   * @param {string} value
+   * @param {any} value
    */
-  setItem(key: string, value: string): void
+  setItem(key: string, value: any): void
 }
