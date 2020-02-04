@@ -18,7 +18,6 @@ import {Component, Vue} from 'vue-property-decorator'
 
 // internal dependencies
 import {ParentRouteNames} from '@/router/ParentRouteNames'
-import {AppRouter} from '@/router/AppRouter'
 
 // child components
 // @ts-ignore
@@ -36,10 +35,8 @@ import RouterTabList from '@/components/RouterTabList/RouterTabList.vue'
   },
 })
 export class DashboardTs extends Vue {
-/// region computed properties getter/setter
-  get tabEntries() {
-    // @ts-ignore
-    return this.$router.getTabEntries(ParentRouteNames.dashboard)
-  }
-/// end-region computed properties getter/setter
+  /**
+   * Argument passed to the Router Tab List
+   */
+  parentRouteName = ParentRouteNames.dashboard
 }
