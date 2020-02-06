@@ -26,6 +26,12 @@ export class WalletDetailsDisplayTs extends Vue {
     default: null
   }) wallet: WalletsModel
 
+  /**
+   * UI Helpers
+   * @var {UIHelpers}
+   */
+  public uiHelpers = UIHelpers
+
 /// region computed properties getter/setter
 /// end-region computed properties getter/setter
 }
