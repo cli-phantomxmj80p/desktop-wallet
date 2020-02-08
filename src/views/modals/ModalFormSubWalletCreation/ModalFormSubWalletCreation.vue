@@ -24,7 +24,7 @@ import { ModalFormSubWalletCreationTs } from './ModalFormSubWalletCreationTs'
 export default class ModalFormSubWalletCreation extends ModalFormSubWalletCreationTs {}
 </script>
 
-<style>
+<style scoped>
 .ivu-modal-content   {
   width: 8.5rem;
 }

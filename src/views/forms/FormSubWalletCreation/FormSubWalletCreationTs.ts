@@ -59,7 +59,7 @@ export class FormSubWalletCreationTs extends Vue {
   /**
    * Currently active account
    * @see {Store.Account}
-   * @var {string}
+   * @var {AccountsModel}
    */
   public currentAccount: AccountsModel
 
