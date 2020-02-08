@@ -32,12 +32,8 @@ export class ModalFormGenericTs extends Vue {
   }) visible: boolean
 
   @Prop({
-    default: (formItems: any) => true
-  }) onSubmit: (formItems: any) => boolean
-
-  @Prop({
-    default: () => true
-  }) onCancel: () => boolean
+    default: 'Please, fill in the below form'
+  }) title: string
 
   /**
    * Form items
@@ -71,7 +67,6 @@ export class ModalFormGenericTs extends Vue {
   public submit() {
     this.$emit('submit', this.formItems)
     this.show = false
-    return this.onSubmit(this.formItems)
   }
 
   /**
@@ -80,6 +75,5 @@ export class ModalFormGenericTs extends Vue {
    */
   public cancel() {
     this.$emit('cancel')
-    return this.onCancel()
   }
 }
