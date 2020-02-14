@@ -13,18 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
-.form-label-container {
-  display: block;
-  float: left;
-  width: 100%;
-  clear: both;
-  overflow: hidden;
-  margin-bottom: 8px;
+@import "../../views/resources/css/variables.less";
 
-  .form-label {
-    font-size: 16px;
-    font-weight: 400;
-    color: #000;
+.form-label-container {
+  .clearfix {
+    display: block;
+    float: left;
+    width: 100%;
+    clear: both;
+    overflow: hidden;
+    
+    .form-label {
+      font-size: @normalFont;
+      font-weight: 500;
+      color: @secondary;
+    }
+
+    .form-label-description {
+      .label-description {
+        font-size: @normalFont;
+        color: @grayLight;
+      }
+    }
   }
 }
