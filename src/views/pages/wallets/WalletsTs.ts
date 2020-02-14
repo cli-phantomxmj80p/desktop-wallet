@@ -26,18 +26,11 @@ import {WalletService} from '@/services/WalletService'
 import NavigationTabs from '@/components/NavigationTabs/NavigationTabs.vue'
 // @ts-ignore
 import WalletSelectorPanel from '@/components/WalletSelectorPanel/WalletSelectorPanel.vue'
-// @ts-ignore
-import WalletDetails from '@/components/WalletDetails/WalletDetails.vue'
-// @ts-ignore
-import WalletActions from '@/components/WalletActions/WalletActions.vue'
-
 
 @Component({
   components: {
     NavigationTabs,
     WalletSelectorPanel,
-    WalletDetails,
-    WalletActions,
   },
   computed: {...mapGetters({
     currentAccount: 'account/currentAccount',
