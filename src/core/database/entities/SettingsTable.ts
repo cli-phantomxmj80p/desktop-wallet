@@ -23,6 +23,7 @@ export class SettingsTable extends DatabaseTable {
       'default_fee,',
       'language',
       'explorer_url',
+      'default_wallet',
     ])
   }
 
