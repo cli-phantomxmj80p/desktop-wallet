@@ -42,6 +42,12 @@ export class DurationInputTs extends Vue {
   @Prop({ default: 'mosaic' }) targetAsset: 'mosaic' | 'namespace'
 
   /**
+   * Field label
+   * @type {string}
+   */
+  @Prop({ default: 'form_label_duration' }) label: string
+
+  /**
    * Validation rules
    * @var {ValidationRuleset}
    */
