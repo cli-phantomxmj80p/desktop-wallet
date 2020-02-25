@@ -1,17 +1,26 @@
 <template>
-  <div class="modal-export-mnemonic-container">
+  <div class="container">
     <Modal
       v-model="show"
+      class-name="modal-container"
       :title="$t('modal_title_backup_mnemonic_qrcode')"
       :transfer="false"
     >
       <div class="form-unlock">
-        <FormAccountUnlock @success="onAccountUnlocked" @error="onError" />
+        <FormAccountUnlock v-if="!hasMnemonicInfo" @success="onAccountUnlocked" @error="onError" />
       </div>
       <div v-if="hasMnemonicInfo" class="body">
+        <div class="explain">
+          <span class="subtitle">{{ $t('wallets_backup_title_qrcode') }}</span>
+          <p>{{ $t('wallets_backup_mnemonic_explain_qrcode') }}</p>
+        </div>
+
         <img id="qrImg" class="qr-image" :src="qrBase64" alt="Mnemonic QR code" />
 
-        <button disabled>Download QR</button>
+        <button class="button-style validation-button download-button" type="button" @click="onDownloadQR">
+          <Icon :type="'md-download'" size="20" />
+          <span>&nbsp;{{ $t('button_download_qr') }}</span>
+        </button>
       </div>
 
       <div slot="footer" class="modal-footer">
@@ -33,43 +42,5 @@ export default class ModalMnemonicExport extends ModalMnemonicExportTs {}
 </script>
 
 <style lang="less" scoped>
-.modal-export-mnemonic-container {
-  display: grid;
-  grid-template-rows: 100%;
-  grid-template-columns: 100%;
-
-  .ivu-modal-wrap {
-    overflow: hidden;
-  }
-
-  .ivu-modal {
-    width: 12rem !important;
-
-    .ivu-modal-content {
-      width: 12rem !important;
-
-      .ivu-modal-body {
-        width: 12rem !important;
-
-        .form-unlock {
-          display: grid;
-          grid-template-rows: 1rem;
-          grid-template-columns: 100%;
-        }
-
-        .body {
-          display: grid;
-          grid-template-rows: 2rem 1rem;
-          grid-template-columns: 100%;
-
-          .qr-image {
-            width: 2rem;
-            height: 2rem;
-            margin: auto;
-          }
-        }
-      }
-    }
-  }
-}
+@import "./ModalMnemonicExport.less";
 </style>

@@ -135,7 +135,13 @@ export class ModalMnemonicExportTs extends Vue {
    * @return {void}
    */
   public onError(error: string) {
-    this.$store.dispatch('notification/ADD_ERROR', 'error_unknown')
     this.$emit('error', error)
+  }
+
+  /**
+   * 
+   */
+  public onDownloadQR() {
+
   }
 }

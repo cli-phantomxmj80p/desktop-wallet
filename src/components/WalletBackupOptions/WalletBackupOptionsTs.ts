@@ -23,11 +23,14 @@ import {WalletsModel} from '@/core/database/entities/WalletsModel'
 import ModalFormAccountUnlock from '@/views/modals/ModalFormAccountUnlock/ModalFormAccountUnlock.vue'
 // @ts-ignore
 import ProtectedMnemonicQRButton from '@/components/ProtectedMnemonicQRButton/ProtectedMnemonicQRButton.vue'
+// @ts-ignore
+import ProtectedMnemonicDisplayButton from '@/components/ProtectedMnemonicDisplayButton/ProtectedMnemonicDisplayButton.vue'
 
 @Component({
   components: {
     ModalFormAccountUnlock,
     ProtectedMnemonicQRButton,
+    ProtectedMnemonicDisplayButton,
   }})
 export class WalletBackupOptionsTs extends Vue {
 
