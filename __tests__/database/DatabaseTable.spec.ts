@@ -17,13 +17,13 @@ import {FakeTable} from '@MOCKS/Database'
 
 describe('database/DatabaseTable ==>', () => {
   describe('constructor() should', () => {
-    it('set table name', () => {
+    test('set table name', () => {
       const table = new FakeTable('table')
       expect(table).toBeDefined()
       expect(table.tableName).toBe('table')
     })
 
-    it('set columns names', () => {
+    test('set columns names', () => {
       const table = new FakeTable('table', ['col1', 'col2', 'col3'])
       expect(table).toBeDefined()
       expect(table.columns).toMatchObject(['col1', 'col2', 'col3'])
