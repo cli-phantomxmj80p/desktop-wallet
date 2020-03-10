@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {Deadline, NetworkType, PlainMessage, TransferTransaction, UInt64} from 'symbol-sdk'
+import {Deadline, NetworkType, PlainMessage, TransferTransaction, UInt64, TransactionType} from 'symbol-sdk'
 import {createStore} from '@MOCKS/Store'
 import {getTestAccount} from '@MOCKS/accounts'
 import {getFakeTransaction} from '@MOCKS/Transactions'
@@ -26,7 +26,7 @@ describe('transactions/ViewTransferTransaction', () => {
     test('populate transfer transaction fields', () => {
       // prepare
       const view = new ViewTransferTransaction(store)
-      const transfer2 = getFakeTransaction({
+      const transfer2 = getFakeTransaction(TransactionType.TRANSFER, {
         deadline: Deadline.create(),
         networkType: NetworkType.TEST_NET,
         recipient: getTestAccount('cosigner1').address,
@@ -69,7 +69,7 @@ describe('transactions/ViewTransferTransaction', () => {
       expect(view.values.has('mosaics')).toBe(true)
       expect(view.values.has('message')).toBe(true)
       expect(view.values.get('recipient').plain()).toBe(getTestAccount('cosigner1').address.plain())
-      expect(view.values.get('message')).toBe(PlainMessage.create('ViewTransferTransaction'))
+      expect(view.values.get('message').payload).toBe('ViewTransferTransaction')
     })
   })
 })
